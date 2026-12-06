@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarPusatBantuan"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#FFFFFF"
+        app:contentInsetStartWithNavigation="0dp"
+        app:titleTextColor="#20263A"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Konten -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbarPusatBantuan"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Judul dan deskripsi -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunito_extrabold"
+            android:text="Pusat Bantuan"
+            android:textColor="#20263A"
+            android:textSize="20sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:fontFamily="@font/nunito_regular"
+            android:text="Sampaikan pertanyaan, kendala, atau masukan selama menggunakan PopKraf."
+            android:textColor="@color/secondary_text"
+            android:textSize="13sp" />
+
+        <!-- Judul daftar -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:fontFamily="@font/nunito_bold"
+            android:text="Keluhan Saya"
+            android:textColor="#20263A"
+            android:textSize="16sp" />
+
+        <!-- Tampilan ketika belum ada keluhan -->
+        <TextView
+            android:id="@+id/tvKeluhanKosong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:fontFamily="@font/nunito_regular"
+            android:gravity="center"
+            android:text="Belum ada keluhan.\nTekan tombol di bawah untuk menyampaikan keluhan."
+            android:textColor="@color/secondary_text"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <!-- Daftar keluhan -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvKeluhan"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="12dp" />
+
+        <!-- Tombol tambah keluhan -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTambahKeluhan"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/nunito_extrabold"
+            android:text="+ Buat Keluhan"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            app:backgroundTint="#FF6B6B"
+            app:cornerRadius="12dp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

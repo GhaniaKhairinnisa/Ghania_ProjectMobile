@@ -102,6 +102,14 @@ class BaseActivity : AppCompatActivity() {
             .replace(binding.fragmentContainer.id, fragment)
             .commit()
     }
+
+    fun openProfileSubFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(binding.fragmentContainer.id, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)

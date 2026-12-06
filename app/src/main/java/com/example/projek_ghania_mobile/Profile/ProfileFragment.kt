@@ -10,6 +10,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import com.example.projek_ghania_mobile.BaseActivity
 import com.example.projek_ghania_mobile.LoginActivity
 import com.example.projek_ghania_mobile.databinding.FragmentProfileBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -57,15 +58,37 @@ class ProfileFragment : Fragment() {
         binding.lvMenuProfil.setOnItemClickListener { _, _, position, _ ->
             val menuTerpilih = menuList[position]
 
-            if (menuTerpilih == "Keluar (Logout)") {
-                tampilkanDialogLogout()
-            } else {
-                Toast.makeText(requireContext(), "Membuka: $menuTerpilih", Toast.LENGTH_SHORT).show()
+            when (menuTerpilih) {
+                "Pengaturan Akun" -> {
+                    (requireActivity() as BaseActivity)
+                        .openProfileSubFragment(PengaturanAkunFragment())
+                }
+
+                "Privasi & Keamanan" -> {
+                    (requireActivity() as BaseActivity)
+                        .openProfileSubFragment(PrivasiKeamananFragment())
+                }
+
+                "Pusat Bantuan" -> {
+                    (requireActivity() as BaseActivity)
+                        .openProfileSubFragment(PusatBantuanFragment())
+                }
+
+                "Keluar (Logout)" -> {
+                    tampilkanDialogLogout()
+                }
+
+                else -> {
+                    Toast.makeText(
+                        requireContext(),
+                        "Membuka: $menuTerpilih",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
     }
-
-    private fun tampilkanDialogLogout() {
+        private fun tampilkanDialogLogout() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Konfirmasi Logout")
             .setMessage("Apakah Anda yakin ingin keluar?")
