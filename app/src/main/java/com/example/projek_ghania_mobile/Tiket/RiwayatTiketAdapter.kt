@@ -11,14 +11,15 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class RiwayatTiketAdapter :
-    RecyclerView.Adapter<RiwayatTiketAdapter.RiwayatViewHolder>() {
+class RiwayatTiketAdapter(
+    private val onItemClick: (Int) -> Unit
+) : RecyclerView.Adapter<RiwayatTiketAdapter.RiwayatViewHolder>() {
 
-    private val daftarTiket = mutableListOf<TiketEntity>()
+    private val daftarEvent = mutableListOf<List<TiketEntity>>()
 
-    fun setData(data: List<TiketEntity>) {
-        daftarTiket.clear()
-        daftarTiket.addAll(data)
+    fun setData(data: List<List<TiketEntity>>) {
+        daftarEvent.clear()
+        daftarEvent.addAll(data)
         notifyDataSetChanged()
     }
 
@@ -43,12 +44,12 @@ class RiwayatTiketAdapter :
         private val tvStatusTiket =
             itemView.findViewById<TextView>(R.id.tvStatusTiket)
 
-        fun bind(tiket: TiketEntity) {
-            tvNamaEvent.text = tiket.eventName
-            tvLokasiEvent.text = tiket.location
-            tvJenisTiket.text = tiket.ticketType
-            tvKodeTiket.text = "Kode: ${tiket.ticketId}"
-            tvStatusTiket.text = tiket.status
+        fun bind(daftarTiket: List<TiketEntity>) {
+
+            val tiketPertama = daftarTiket.first()
+
+            tvNamaEvent.text = tiketPertama.eventName
+            tvLokasiEvent.text = tiketPertama.location
 
             val formatTanggal = SimpleDateFormat(
                 "dd MMMM yyyy, HH:mm",
@@ -56,8 +57,29 @@ class RiwayatTiketAdapter :
             )
 
             tvTanggalEvent.text = formatTanggal.format(
-                Date(tiket.startDateTimeMillis)
+                Date(tiketPertama.startDateTimeMillis)
             )
+
+            val jumlahUsed = daftarTiket.count {
+                it.status == "USED"
+            }
+
+            val jumlahExpired = daftarTiket.count {
+                it.status == "EXPIRED"
+            }
+
+            tvJenisTiket.text =
+                "${daftarTiket.size} tiket dalam riwayat"
+
+            tvKodeTiket.visibility = View.GONE
+
+            tvStatusTiket.visibility = View.VISIBLE
+            tvStatusTiket.text =
+                "Digunakan: $jumlahUsed  •  Kedaluwarsa: $jumlahExpired"
+
+            itemView.setOnClickListener {
+                onItemClick(tiketPertama.eventId)
+            }
         }
     }
 
@@ -65,6 +87,7 @@ class RiwayatTiketAdapter :
         parent: ViewGroup,
         viewType: Int
     ): RiwayatViewHolder {
+
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_tiket_digital, parent, false)
 
@@ -75,8 +98,8 @@ class RiwayatTiketAdapter :
         holder: RiwayatViewHolder,
         position: Int
     ) {
-        holder.bind(daftarTiket[position])
+        holder.bind(daftarEvent[position])
     }
 
-    override fun getItemCount(): Int = daftarTiket.size
+    override fun getItemCount(): Int = daftarEvent.size
 }

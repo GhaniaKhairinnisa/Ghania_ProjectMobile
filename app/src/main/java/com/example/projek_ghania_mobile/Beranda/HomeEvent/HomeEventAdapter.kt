@@ -19,27 +19,21 @@ class HomeEventAdapter(
     private val onFavoriteClick: (Int) -> Unit
 ) : RecyclerView.Adapter<HomeEventAdapter.EventViewHolder>() {
 
-    // Menyimpan seluruh data event
     private val semuaEvent = mutableListOf<HomeEventModel>()
-
-    // Menyimpan event yang sesuai dengan filter dan pencarian
     private val eventDitampilkan = mutableListOf<HomeEventModel>()
 
-    // Menyimpan ID event yang sedang difavoritkan
     private var favoriteEventIds = emptySet<Int>()
-
-    // Menyimpan kategori yang sedang dipilih
     private var kategoriTerpilih = emptyList<String>()
-
-    // Menyimpan kata kunci pencarian
     private var kataKunciPencarian = ""
 
-    // ViewHolder untuk setiap kartu event
+    companion object {
+        private const val MAKSIMAL_REKOMENDASI = 3
+    }
+
     inner class EventViewHolder(
         val binding: ItemHomeEventBinding
     ) : RecyclerView.ViewHolder(binding.root)
 
-    // Membuat tampilan kartu event
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -54,7 +48,6 @@ class HomeEventAdapter(
         return EventViewHolder(binding)
     }
 
-    // Menghubungkan data event dengan komponen XML
     override fun onBindViewHolder(
         holder: EventViewHolder,
         position: Int
@@ -63,12 +56,18 @@ class HomeEventAdapter(
         val event = eventDitampilkan[position]
         val binding = holder.binding
 
-        // Menampilkan informasi event
+        // Menampilkan gambar event
         if (!event.posterUri.isNullOrBlank()) {
-            binding.ivEventImage.setImageURI(Uri.parse(event.posterUri))
+            binding.ivEventImage.setImageURI(
+                Uri.parse(event.posterUri)
+            )
         } else {
-            binding.ivEventImage.setImageResource(event.gambarEvent)
+            binding.ivEventImage.setImageResource(
+                event.gambarEvent
+            )
         }
+
+        // Menampilkan informasi event
         binding.tvLocationEvent.text = event.lokasi
         binding.tvEventTitle.text = event.namaEvent
         binding.tvEventDateTime.text = event.tanggalWaktu
@@ -76,10 +75,9 @@ class HomeEventAdapter(
         binding.tvEventTenants.text = event.jumlahTenant
         binding.tvEventPrice.text = event.hargaTiket
 
-        // Menghapus tag kategori sebelumnya
+        // Menampilkan kategori event
         binding.layoutEventTags.removeAllViews()
 
-        // Membuat tag kategori secara dinamis
         event.kategori.forEach { kategoriEvent ->
 
             val kartuTag = MaterialCardView(context).apply {
@@ -93,7 +91,9 @@ class HomeEventAdapter(
                 text = kategoriEvent.uppercase()
                 setTextColor(Color.parseColor("#20263A"))
                 textSize = 10f
-                typeface = context.resources.getFont(R.font.nunito_bold)
+                typeface = context.resources.getFont(
+                    R.font.nunito_bold
+                )
 
                 setPadding(
                     dpToPx(10),
@@ -118,10 +118,10 @@ class HomeEventAdapter(
             )
         }
 
-        // Memeriksa status favorit event
+        // Memperbarui ikon favorit
         perbaruiIkonFavorit(event, holder)
 
-        // Aksi tombol favorit
+        // Klik tombol favorit
         binding.cardFavorite.setOnClickListener {
 
             val posisiSekarang = holder.bindingAdapterPosition
@@ -131,13 +131,12 @@ class HomeEventAdapter(
             }
         }
 
-        // Aksi tombol Lihat Event
+        // Klik tombol lihat event
         binding.btnLihatEvent.setOnClickListener {
             onEventClick(event)
         }
     }
 
-    // Mengatur warna ikon hati berdasarkan status favorit
     private fun perbaruiIkonFavorit(
         event: HomeEventModel,
         holder: EventViewHolder
@@ -157,20 +156,17 @@ class HomeEventAdapter(
             )
     }
 
-    // Memperbarui daftar ID event favorit dari Room
+    // Memperbarui daftar ID event favorit
     fun setFavoriteEventIds(eventIds: List<Int>) {
-
         favoriteEventIds = eventIds.toSet()
-
         notifyDataSetChanged()
     }
 
-    // Menghitung jumlah event yang ditampilkan
     override fun getItemCount(): Int {
         return eventDitampilkan.size
     }
 
-    // Memasukkan seluruh data event
+    // Memasukkan seluruh data event ke adapter
     fun setData(daftarEvent: List<HomeEventModel>) {
 
         semuaEvent.clear()
@@ -179,33 +175,35 @@ class HomeEventAdapter(
         terapkanFilter()
     }
 
-    // Memperbarui kategori yang dipilih
+    // Filter berdasarkan kategori
     fun filterKategori(kategori: List<String>) {
-
         kategoriTerpilih = kategori
         terapkanFilter()
     }
 
-    // Memperbarui kata kunci pencarian
+    // Filter berdasarkan kata kunci pencarian
     fun filterPencarian(kataKunci: String) {
-
         kataKunciPencarian = kataKunci.trim()
         terapkanFilter()
     }
 
-    // Memperbarui tampilan status favorit
+    // Memperbarui seluruh ikon favorit
     fun perbaruiSemuaIkonFavorit() {
         notifyDataSetChanged()
     }
 
-    // Menggabungkan filter kategori dan pencarian
+    // Menerapkan pencarian, filter kategori, dan rekomendasi
     private fun terapkanFilter() {
 
-        eventDitampilkan.clear()
+        val waktuSekarang = System.currentTimeMillis()
 
+        val sedangMencari = kataKunciPencarian.isNotBlank()
+        val sedangFilterKategori = kategoriTerpilih.isNotEmpty()
+
+        // Mengambil data dari seluruh event
         val hasilFilter = semuaEvent.filter { event ->
 
-            // Pemeriksaan kategori menggunakan logika OR
+            // Filter berdasarkan kategori dengan logika OR
             val sesuaiKategori = kategoriTerpilih.isEmpty() ||
                     event.kategori.any { kategoriEvent ->
 
@@ -218,8 +216,8 @@ class HomeEventAdapter(
                         }
                     }
 
-            // Pemeriksaan kata kunci pencarian
-            val sesuaiPencarian = kataKunciPencarian.isBlank() ||
+            // Pencarian berdasarkan nama, lokasi, atau kategori
+            val sesuaiPencarian = !sedangMencari ||
                     event.namaEvent.contains(
                         kataKunciPencarian,
                         ignoreCase = true
@@ -236,17 +234,49 @@ class HomeEventAdapter(
                         )
                     }
 
-            // Kategori DAN pencarian harus sama-sama sesuai
             sesuaiKategori && sesuaiPencarian
         }
 
-        eventDitampilkan.addAll(hasilFilter)
+        val hasilTampilan = if (
+            sedangMencari || sedangFilterKategori
+        ) {
 
-        // Memperbarui tampilan RecyclerView
+            // Search atau filter kategori:
+            // tampilkan seluruh event yang sesuai
+            hasilFilter.sortedBy {
+                it.startDateTimeMillis
+            }
+
+        } else {
+
+            // Beranda tanpa pencarian:
+            // hanya tampilkan event yang belum selesai
+            // dan batasi maksimal 3 rekomendasi
+            hasilFilter
+                .filter { event ->
+                    event.endDateTimeMillis >= waktuSekarang
+                }
+                .sortedBy { event ->
+
+                    if (
+                        event.startDateTimeMillis <= waktuSekarang
+                    ) {
+                        Long.MIN_VALUE
+                    } else {
+                        event.startDateTimeMillis
+                    }
+                }
+                .take(MAKSIMAL_REKOMENDASI)
+        }
+
+        // Memperbarui data yang ditampilkan
+        eventDitampilkan.clear()
+        eventDitampilkan.addAll(hasilTampilan)
+
         notifyDataSetChanged()
     }
 
-    // Mengubah satuan dp menjadi pixel
+    // Konversi DP ke PX
     private fun dpToPx(dp: Int): Int {
         return (
                 dp * context.resources.displayMetrics.density

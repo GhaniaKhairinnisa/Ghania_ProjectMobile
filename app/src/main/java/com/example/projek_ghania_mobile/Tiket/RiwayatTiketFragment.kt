@@ -20,6 +20,8 @@ class RiwayatTiketFragment : Fragment() {
     private lateinit var tvRiwayatKosong: View
     private lateinit var riwayatTiketAdapter: RiwayatTiketAdapter
 
+    private var tampilkanToolbar: Boolean = false
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -38,13 +40,22 @@ class RiwayatTiketFragment : Fragment() {
     ) {
         super.onViewCreated(view, savedInstanceState)
 
+        tampilkanToolbar = arguments?.getBoolean(
+            ARG_TAMPILKAN_TOOLBAR,
+            false
+        ) ?: false
+
+        aturToolbar(view)
+
         rvRiwayatTiket =
             view.findViewById(R.id.rvRiwayatTiket)
 
         tvRiwayatKosong =
             view.findViewById(R.id.tvRiwayatKosong)
 
-        riwayatTiketAdapter = RiwayatTiketAdapter()
+        riwayatTiketAdapter = RiwayatTiketAdapter { eventId ->
+            bukaDetailRiwayat(eventId)
+        }
 
         rvRiwayatTiket.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -62,21 +73,88 @@ class RiwayatTiketFragment : Fragment() {
         }
     }
 
+    private fun aturToolbar(view: View) {
+
+        val toolbar = view.findViewById<androidx.appcompat.widget.Toolbar>(
+            R.id.toolbarRiwayatTiket
+        )
+
+        toolbar.visibility = if (tampilkanToolbar) {
+            View.VISIBLE
+        } else {
+            View.GONE
+        }
+
+        if (tampilkanToolbar) {
+            toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+
+            toolbar.setNavigationContentDescription("Kembali")
+
+            toolbar.setNavigationOnClickListener {
+                parentFragmentManager.popBackStack()
+            }
+        }
+    }
     private fun muatRiwayatTiket() {
         viewLifecycleOwner.lifecycleScope.launch {
+
             val daftarTiket = withContext(Dispatchers.IO) {
-                AppDatabase.getDatabase(requireContext())
-                    .tiketDao()
-                    .getRiwayatTiket()
+                val dao = AppDatabase.getDatabase(
+                    requireContext()
+                ).tiketDao()
+
+                dao.tandaiTiketKedaluwarsa(
+                    System.currentTimeMillis()
+                )
+
+                dao.getRiwayatTiket()
             }
 
-            riwayatTiketAdapter.setData(daftarTiket)
+            val kelompokEvent = daftarTiket
+                .groupBy { it.eventId }
+                .values
+                .toList()
+
+            riwayatTiketAdapter.setData(kelompokEvent)
 
             tvRiwayatKosong.visibility =
-                if (daftarTiket.isEmpty()) View.VISIBLE else View.GONE
+                if (kelompokEvent.isEmpty()) View.VISIBLE else View.GONE
 
             rvRiwayatTiket.visibility =
-                if (daftarTiket.isEmpty()) View.GONE else View.VISIBLE
+                if (kelompokEvent.isEmpty()) View.GONE else View.VISIBLE
+        }
+    }
+
+    private fun bukaDetailRiwayat(eventId: Int) {
+
+        val detailFragment = TiketDetailFragment.newInstance(
+            eventId,
+            true
+        )
+
+        requireActivity().supportFragmentManager
+            .beginTransaction()
+            .replace(R.id.fragment_container, detailFragment)
+            .addToBackStack(null)
+            .commit()
+    }
+    companion object {
+
+        private const val ARG_TAMPILKAN_TOOLBAR =
+            "tampilkan_toolbar_riwayat"
+
+        fun newInstance(
+            tampilkanToolbar: Boolean
+        ): RiwayatTiketFragment {
+
+            return RiwayatTiketFragment().apply {
+                arguments = Bundle().apply {
+                    putBoolean(
+                        ARG_TAMPILKAN_TOOLBAR,
+                        tampilkanToolbar
+                    )
+                }
+            }
         }
     }
 }

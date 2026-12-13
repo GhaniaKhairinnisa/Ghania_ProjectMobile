@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="#F8F7FF">
 
-    <!-- Toolbar Kalender -->
+    <!-- TOOLBAR: DIPERTAHANKAN -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -45,11 +45,14 @@
                     android:text="Kalender Event"
                     android:textColor="#424242"
                     android:textSize="11sp" />
+
             </LinearLayout>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
+
     </androidx.appcompat.widget.Toolbar>
 
-    <!-- Konten Kalender -->
+    <!-- KONTEN KALENDER -->
     <ScrollView
         android:id="@+id/scrollKalender"
         android:layout_width="match_parent"
@@ -67,7 +70,7 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp">
 
-            <!-- Card Kalender -->
+            <!-- KARTU KALENDER -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardCalendar"
                 android:layout_width="match_parent"
@@ -81,134 +84,134 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="12dp">
 
-                    <!-- Navigasi Bulan -->
+                    <!-- NAVIGASI BULAN -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="36dp"
+                        android:layout_height="38dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/btnPreviousMonth"
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="‹"
                             android:textColor="#20263A"
-                            android:textSize="25sp"
-                            android:fontFamily="@font/nunito_semibold"
-                            android:clickable="true"
-                            android:focusable="true" />
+                            android:textSize="25sp" />
 
                         <TextView
                             android:id="@+id/tvMonthYear"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
+                            android:fontFamily="@font/nunito_extrabold"
                             android:gravity="center"
                             android:text="Oktober 2026"
                             android:textColor="#20263A"
-                            android:textSize="14sp"
-                            android:fontFamily="@font/nunito_extrabold" />
+                            android:textSize="14sp" />
 
                         <TextView
                             android:id="@+id/btnNextMonth"
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="›"
                             android:textColor="#20263A"
-                            android:textSize="25sp"
-                            android:fontFamily="@font/nunito_semibold"
-                            android:clickable="true"
-                            android:focusable="true" />
+                            android:textSize="25sp" />
 
                     </LinearLayout>
 
-                    <!-- Nama Hari -->
+                    <!-- NAMA HARI -->
                     <GridLayout
                         android:id="@+id/calendarDayHeader"
                         android:layout_width="match_parent"
-                        android:layout_height="32dp"
+                        android:layout_height="30dp"
+                        android:layout_marginTop="6dp"
                         android:columnCount="7"
-                        android:rowCount="1"
-                        android:layout_marginTop="8dp">
+                        android:rowCount="1">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_columnWeight="1"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Sen"
                             android:textColor="#705D59"
-                            android:textSize="9sp"
-                            android:fontFamily="@font/nunito_semibold" />
+                            android:textSize="9sp" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_columnWeight="1"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Sel"
                             android:textColor="#705D59"
-                            android:textSize="9sp"
-                            android:fontFamily="@font/nunito_semibold" />
+                            android:textSize="9sp" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_columnWeight="1"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Rab"
                             android:textColor="#705D59"
-                            android:textSize="9sp"
-                            android:fontFamily="@font/nunito_semibold" />
+                            android:textSize="9sp" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_columnWeight="1"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Kam"
                             android:textColor="#705D59"
-                            android:textSize="9sp"
-                            android:fontFamily="@font/nunito_semibold" />
+                            android:textSize="9sp" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_columnWeight="1"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Jum"
                             android:textColor="#705D59"
-                            android:textSize="9sp"
-                            android:fontFamily="@font/nunito_semibold" />
+                            android:textSize="9sp" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_columnWeight="1"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Sab"
                             android:textColor="#705D59"
-                            android:textSize="9sp"
-                            android:fontFamily="@font/nunito_semibold" />
+                            android:textSize="9sp" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_columnWeight="1"
+                            android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Min"
                             android:textColor="#FF6B6B"
-                            android:textSize="9sp"
-                            android:fontFamily="@font/nunito_semibold" />
+                            android:textSize="9sp" />
 
                     </GridLayout>
 
-                    <!-- Grid Tanggal Kalender -->
+                    <!-- GRID TANGGAL -->
                     <GridLayout
                         android:id="@+id/calendarGrid"
                         android:layout_width="match_parent"
@@ -217,42 +220,61 @@
                         android:rowCount="6"
                         android:useDefaultMargins="false" />
 
-                    <!-- Keterangan Kategori Event -->
+                    <!-- LEGENDA KATEGORI -->
                     <LinearLayout
                         android:id="@+id/layoutCalendarLegend"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:orientation="horizontal"
+                        android:background="#FFF9F4"
                         android:gravity="center"
-                        android:paddingTop="8dp"
-                        android:paddingBottom="4dp">
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="9dp">
+
+                        <View
+                            android:layout_width="7dp"
+                            android:layout_height="7dp"
+                            android:background="#FFB52E" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="● Bazar &amp; UMKM"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:text="Bazar &amp; UMKM"
                             android:textColor="#705D59"
-                            android:textSize="8sp"
-                            android:fontFamily="@font/nunito_regular" />
+                            android:textSize="8sp" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                        <View
+                            android:layout_width="7dp"
+                            android:layout_height="7dp"
                             android:layout_marginStart="10dp"
-                            android:text="● Musik Indie"
-                            android:textColor="#705D59"
-                            android:textSize="8sp"
-                            android:fontFamily="@font/nunito_regular" />
+                            android:background="#3185F6" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:text="● Pameran Seni"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:text="Musik Indie"
                             android:textColor="#705D59"
-                            android:textSize="8sp"
-                            android:fontFamily="@font/nunito_regular" />
+                            android:textSize="8sp" />
+
+                        <View
+                            android:layout_width="7dp"
+                            android:layout_height="7dp"
+                            android:layout_marginStart="10dp"
+                            android:background="#8C45D7" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:text="Pameran Seni"
+                            android:textColor="#705D59"
+                            android:textSize="8sp" />
 
                     </LinearLayout>
 
@@ -260,30 +282,30 @@
 
             </androidx.cardview.widget.CardView>
 
-            <!-- Judul Jadwal Event -->
+            <!-- JUDUL JADWAL EVENT -->
             <TextView
                 android:id="@+id/tvSelectedDate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/nunito_extrabold"
                 android:text="Jadwal pada 15 Okt 2026"
                 android:textColor="#20263A"
-                android:textSize="15sp"
-                android:fontFamily="@font/nunito_extrabold" />
+                android:textSize="14sp" />
 
-            <!-- Pesan Jika Tidak Ada Event -->
+            <!-- PESAN JIKA TIDAK ADA EVENT -->
             <TextView
                 android:id="@+id/tvNoEvents"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:fontFamily="@font/nunito_regular"
                 android:text="Belum ada event pada tanggal ini"
                 android:textColor="#705D59"
                 android:textSize="12sp"
-                android:fontFamily="@font/nunito_regular"
                 android:visibility="gone" />
 
-            <!-- Daftar Event pada Tanggal Terpilih -->
+            <!-- DAFTAR EVENT -->
             <LinearLayout
                 android:id="@+id/layoutEventDate"
                 android:layout_width="match_parent"

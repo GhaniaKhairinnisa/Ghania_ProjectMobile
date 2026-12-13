@@ -3,8 +3,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/bg">
 
+    <!-- TOOLBAR: DIPERTAHANKAN SESUAI KODE ASLI -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -44,49 +46,206 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.appcompat.widget.Toolbar>
 
-    <ImageView
-        android:id="@+id/bgHeaderWave"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:scaleType="fitXY"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <ImageView
-        android:id="@+id/ivFotoProfil"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:paddingTop="2dp"
-        android:src="@drawable/ic_profil"
-        app:layout_constraintBottom_toBottomOf="@+id/bgHeaderWave"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/bgHeaderWave"
-        app:layout_constraintVertical_bias="0.027"
-        app:tint="#424242" />
-
-    <TextView
-        android:id="@+id/tvNamaProfil"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Kreator PopKraf"
-        android:textColor="#20263A"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ivFotoProfil" />
-
-    <ListView
-        android:id="@+id/lvMenuProfil"
+    <!-- KONTEN PROFIL -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollProfil"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="24dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
         android:paddingHorizontal="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvNamaProfil" />
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- KARTU PROFIL -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:strokeColor="#F0EAF0"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="18dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        app:cardBackgroundColor="@color/lilac"
+                        app:cardCornerRadius="36dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+
+                        <ImageView
+                            android:id="@+id/ivFotoProfil"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="13dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_profil"
+                            android:contentDescription="Foto profil"
+                            app:tint="@color/cobalt_blue" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvNamaProfil"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito_extrabold"
+                            android:text="Kreator"
+                            android:textColor="@color/deep_ink"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/nunito_regular"
+                            android:text="Pengguna PopKraf"
+                            android:textColor="@color/secondary_text"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/nunito_bold"
+                            android:text="Profil Saya"
+                            android:textColor="@color/coral"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_arrow_back"
+                        android:rotation="180"
+                        android:contentDescription="Detail profil"
+                        app:tint="@color/coral" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- BAGIAN AKUN -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="9dp"
+                android:fontFamily="@font/nunito_extrabold"
+                android:text="AKUN"
+                android:textColor="@color/deep_ink"
+                android:textSize="13sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="1dp"
+                app:strokeColor="#F0EAF0"
+                app:strokeWidth="1dp">
+
+                <ListView
+                    android:id="@+id/lvMenuProfilAkun"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="#F0EAF0"
+                    android:dividerHeight="1dp"
+                    android:paddingHorizontal="8dp"
+                    android:scrollbars="none"
+                    android:nestedScrollingEnabled="false" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- BAGIAN BANTUAN -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="9dp"
+                android:fontFamily="@font/nunito_extrabold"
+                android:text="BANTUAN &amp; INFORMASI"
+                android:textColor="@color/deep_ink"
+                android:textSize="13sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="1dp"
+                app:strokeColor="#F0EAF0"
+                app:strokeWidth="1dp">
+
+                <ListView
+                    android:id="@+id/lvMenuProfilBantuan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="#F0EAF0"
+                    android:dividerHeight="1dp"
+                    android:paddingHorizontal="8dp"
+                    android:scrollbars="none"
+                    android:nestedScrollingEnabled="false" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- TOMBOL LOGOUT -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogoutProfil"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/nunito_bold"
+                android:text="Keluar (Logout)"
+                android:textAllCaps="false"
+                android:textColor="#E34D59"
+                android:textSize="14sp"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="14dp"
+                app:icon="@drawable/logout"
+                app:iconTint="#E34D59"
+                app:strokeColor="#F2D9DD"
+                app:strokeWidth="1dp" />
+
+            <!-- FOOTER -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:fontFamily="@font/nunito_regular"
+                android:text="PopKraf • Temukan. Jelajahi. Dukung Kreatif Lokal."
+                android:textColor="#9A8C95"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

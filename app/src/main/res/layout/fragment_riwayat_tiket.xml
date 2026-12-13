@@ -1,27 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FA">
+    android:background="#F8F9FA"
+    android:orientation="vertical">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvRiwayatTiket"
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarRiwayatTiket"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingTop="8dp"
-        android:paddingBottom="16dp" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="#F8F9FA"
+        android:visibility="gone"
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp">
 
-    <TextView
-        android:id="@+id/tvRiwayatKosong"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="Belum ada riwayat tiket"
-        android:textColor="#757575"
-        android:textSize="14sp" />
+        <TextView
+            android:id="@+id/tvJudulToolbarRiwayat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunito_extrabold"
+            android:text="Riwayat Transaksi"
+            android:textColor="@color/deep_ink"
+            android:textSize="17sp" />
 
-</FrameLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRiwayatTiket"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvRiwayatKosong"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="Belum ada riwayat tiket"
+            android:fontFamily="@font/nunito_regular"
+            android:textColor="#757575"
+            android:textSize="14sp" />
+
+    </FrameLayout>
+
+</LinearLayout>

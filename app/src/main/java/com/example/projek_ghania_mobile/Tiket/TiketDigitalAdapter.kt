@@ -1,31 +1,25 @@
 package com.example.projek_ghania_mobile.Tiket
 
-import android.graphics.Bitmap
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.projek_ghania_mobile.Data.Entity.TiketEntity
 import com.example.projek_ghania_mobile.R
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.EncodeHintType
-import com.google.zxing.qrcode.QRCodeWriter
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.EnumMap
 import java.util.Locale
 
-class TiketDigitalAdapter :
-    RecyclerView.Adapter<TiketDigitalAdapter.TiketViewHolder>() {
+class TiketDigitalAdapter(
+    private val onItemClick: (Int) -> Unit
+) : RecyclerView.Adapter<TiketDigitalAdapter.TiketViewHolder>() {
 
-    private val daftarTiket = mutableListOf<TiketEntity>()
+    private val daftarEvent = mutableListOf<List<TiketEntity>>()
 
-    fun setData(data: List<TiketEntity>) {
-        daftarTiket.clear()
-        daftarTiket.addAll(data)
+    fun setData(data: List<List<TiketEntity>>) {
+        daftarEvent.clear()
+        daftarEvent.addAll(data)
         notifyDataSetChanged()
     }
 
@@ -50,15 +44,12 @@ class TiketDigitalAdapter :
         private val tvStatusTiket =
             itemView.findViewById<TextView>(R.id.tvStatusTiket)
 
-        private val ivQrTiket =
-            itemView.findViewById<ImageView>(R.id.ivQrTiket)
+        fun bind(daftarTiket: List<TiketEntity>) {
 
-        fun bind(tiket: TiketEntity) {
-            tvNamaEvent.text = tiket.eventName
-            tvLokasiEvent.text = tiket.location
-            tvJenisTiket.text = tiket.ticketType
-            tvKodeTiket.text = "Kode: ${tiket.ticketId}"
-            tvStatusTiket.text = tiket.status
+            val tiketPertama = daftarTiket.first()
+
+            tvNamaEvent.text = tiketPertama.eventName
+            tvLokasiEvent.text = tiketPertama.location
 
             val formatTanggal = SimpleDateFormat(
                 "dd MMMM yyyy, HH:mm",
@@ -66,15 +57,18 @@ class TiketDigitalAdapter :
             )
 
             tvTanggalEvent.text = formatTanggal.format(
-                Date(tiket.startDateTimeMillis)
+                Date(tiketPertama.startDateTimeMillis)
             )
 
-            // Membuat QR Code dari kode tiket unik
-            try {
-                val qrBitmap = generateQrCode(tiket.ticketId)
-                ivQrTiket.setImageBitmap(qrBitmap)
-            } catch (e: Exception) {
-                ivQrTiket.setImageDrawable(null)
+            tvJenisTiket.text =
+                "${daftarTiket.size} tiket aktif"
+
+            // Informasi individual ditampilkan di halaman detail.
+            tvKodeTiket.visibility = View.GONE
+            tvStatusTiket.visibility = View.GONE
+
+            itemView.setOnClickListener {
+                onItemClick(tiketPertama.eventId)
             }
         }
     }
@@ -83,6 +77,7 @@ class TiketDigitalAdapter :
         parent: ViewGroup,
         viewType: Int
     ): TiketViewHolder {
+
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_tiket_digital, parent, false)
 
@@ -93,45 +88,8 @@ class TiketDigitalAdapter :
         holder: TiketViewHolder,
         position: Int
     ) {
-        holder.bind(daftarTiket[position])
+        holder.bind(daftarEvent[position])
     }
 
-    override fun getItemCount(): Int = daftarTiket.size
-
-    private fun generateQrCode(content: String): Bitmap {
-        val width = 512
-        val height = 512
-
-        val hints = EnumMap<EncodeHintType, Any>(
-            EncodeHintType::class.java
-        )
-
-        hints[EncodeHintType.MARGIN] = 1
-
-        val bitMatrix = QRCodeWriter().encode(
-            content,
-            BarcodeFormat.QR_CODE,
-            width,
-            height,
-            hints
-        )
-
-        val bitmap = Bitmap.createBitmap(
-            width,
-            height,
-            Bitmap.Config.ARGB_8888
-        )
-
-        for (x in 0 until width) {
-            for (y in 0 until height) {
-                bitmap.setPixel(
-                    x,
-                    y,
-                    if (bitMatrix[x, y]) Color.BLACK else Color.WHITE
-                )
-            }
-        }
-
-        return bitmap
-    }
+    override fun getItemCount(): Int = daftarEvent.size
 }

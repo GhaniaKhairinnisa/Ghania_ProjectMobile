@@ -74,7 +74,7 @@
                         android:layout_height="50dp"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_input_rounded"
-                        android:hint="nama@gmail.com"
+                        android:hint="Masukkan Username"
                         android:inputType="text"
                         android:fontFamily="@font/nunito_regular"
                         android:paddingHorizontal="10dp"

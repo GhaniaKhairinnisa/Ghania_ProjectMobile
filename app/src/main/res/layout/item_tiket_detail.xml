@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="8dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="3dp"
+    app:strokeColor="#F0E8E8"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvNamaEventDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunito_extrabold"
+            android:text="Nama Event"
+            android:textColor="#20263A"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/tvTanggalDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_regular"
+            android:text="Tanggal Event"
+            android:textColor="#705D59"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvLokasiDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/nunito_regular"
+            android:text="Lokasi Event"
+            android:textColor="#705D59"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvJenisDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FCE4EC"
+            android:fontFamily="@font/nunito_bold"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:text="Regular Pass"
+            android:textColor="#B71C1C"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:id="@+id/ivQrDetail"
+            android:layout_width="190dp"
+            android:layout_height="190dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:contentDescription="QR Code tiket"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/tvKodeDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_bold"
+            android:gravity="center"
+            android:text="Kode Tiket"
+            android:textColor="#20263A"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvStatusDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/nunito_extrabold"
+            android:gravity="center"
+            android:text="AKTIF"
+            android:textColor="#2E7D32"
+            android:textSize="13sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnKonfirmasiPenggunaan"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/nunito_bold"
+            android:text="Konfirmasi Penggunaan"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            app:backgroundTint="#FF6B6B"
+            app:cornerRadius="12dp" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

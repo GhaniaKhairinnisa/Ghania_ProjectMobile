@@ -41,7 +41,9 @@ class TiketDigitalFragment : Fragment() {
         rvTiketDigital = view.findViewById(R.id.rvTiketDigital)
         tvTiketKosong = view.findViewById(R.id.tvTiketKosong)
 
-        tiketDigitalAdapter = TiketDigitalAdapter()
+        tiketDigitalAdapter = TiketDigitalAdapter { eventId ->
+            bukaDetailTiket(eventId, false)
+        }
 
         rvTiketDigital.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -61,19 +63,48 @@ class TiketDigitalFragment : Fragment() {
 
     private fun muatTiketAktif() {
         viewLifecycleOwner.lifecycleScope.launch {
+
             val daftarTiket = withContext(Dispatchers.IO) {
-                AppDatabase.getDatabase(requireContext())
-                    .tiketDao()
-                    .getTiketAktif()
+                val dao = AppDatabase.getDatabase(
+                    requireContext()
+                ).tiketDao()
+
+                // Memperbarui tiket yang sudah melewati waktu event.
+                dao.tandaiTiketKedaluwarsa(
+                    System.currentTimeMillis()
+                )
+
+                dao.getTiketAktif()
             }
 
-            tiketDigitalAdapter.setData(daftarTiket)
+            val kelompokEvent = daftarTiket
+                .groupBy { it.eventId }
+                .values
+                .toList()
+
+            tiketDigitalAdapter.setData(kelompokEvent)
 
             tvTiketKosong.visibility =
-                if (daftarTiket.isEmpty()) View.VISIBLE else View.GONE
+                if (kelompokEvent.isEmpty()) View.VISIBLE else View.GONE
 
             rvTiketDigital.visibility =
-                if (daftarTiket.isEmpty()) View.GONE else View.VISIBLE
+                if (kelompokEvent.isEmpty()) View.GONE else View.VISIBLE
         }
+    }
+
+    private fun bukaDetailTiket(
+        eventId: Int,
+        tampilkanRiwayat: Boolean
+    ) {
+        val detailFragment = TiketDetailFragment.newInstance(
+            eventId,
+            tampilkanRiwayat
+        )
+
+        requireActivity().supportFragmentManager
+            .beginTransaction()
+            .replace(R.id.fragment_container, detailFragment)
+            .addToBackStack(null)
+            .commit()
     }
 }

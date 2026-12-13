@@ -22,6 +22,7 @@ import com.example.projek_ghania_mobile.FavoritManager.toggleFavorite
 import com.example.projek_ghania_mobile.LoginActivity
 import com.example.projek_ghania_mobile.R
 import com.example.projek_ghania_mobile.databinding.ActivityHomeFragmentBinding
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
@@ -135,11 +136,12 @@ class HomeFragment : Fragment() {
 
                 R.id.action_profile -> {
 
-                    Snackbar.make(
-                        binding.root,
-                        "Menu Profil diklik!",
-                        Snackbar.LENGTH_SHORT
-                    ).show()
+                    val bottomNavigationView =
+                        requireActivity().findViewById<BottomNavigationView>(
+                            R.id.bottom_nav_view
+                        )
+
+                    bottomNavigationView.selectedItemId = R.id.nav_profil
 
                     true
                 }
@@ -270,6 +272,7 @@ class HomeFragment : Fragment() {
             "Mulai Rp ${formatHarga.format(event.minTicketPrice)}"
         }
 
+
         return HomeEventModel(
             id = event.eventId,
             gambarEvent = event.imageResId,
@@ -283,8 +286,11 @@ class HomeFragment : Fragment() {
             hitungMundur = statusEvent,
             jumlahTenant = "🏪 ${event.tenantCount}+ Tenants",
             hargaTiket = hargaTiket,
-            posterUri = event.posterUri
+            posterUri = event.posterUri,
+            startDateTimeMillis = event.startDateTimeMillis,
+            endDateTimeMillis = event.endDateTimeMillis
         )
+
     }
 
     // Mengatur filter kategori event
@@ -334,7 +340,19 @@ class HomeFragment : Fragment() {
                 // Tidak ada proses setelah teks berubah
             }
         })
+
+        binding.btnLihatSemuaEvent.setOnClickListener {
+
+            val bottomNavigationView =
+                requireActivity().findViewById<BottomNavigationView>(
+                    R.id.bottom_nav_view
+                )
+
+            bottomNavigationView.selectedItemId = R.id.nav_jelajahi
+        }
+
     }
+
 
     private fun toggleFavorite(eventId: Int) {
         val favoriteDao = AppDatabase

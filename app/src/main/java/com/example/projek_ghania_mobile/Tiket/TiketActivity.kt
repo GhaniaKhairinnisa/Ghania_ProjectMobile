@@ -428,6 +428,7 @@ class TiketActivity : AppCompatActivity() {
     // MENYIMPAN TIKET KE ROOM
     // ==============================
 
+
     private fun simpanTiketDanKembali() {
 
         val dataEvent = event
@@ -453,6 +454,7 @@ class TiketActivity : AppCompatActivity() {
                     eventId = dataEvent.eventId,
                     eventName = dataEvent.eventName,
                     startDateTimeMillis = dataEvent.startDateTimeMillis,
+                    endDateTimeMillis = dataEvent.endDateTimeMillis,
                     location = dataEvent.location,
                     ticketType = "Regular Pass",
                     ticketPrice = hargaRegular,
@@ -470,6 +472,7 @@ class TiketActivity : AppCompatActivity() {
                     eventId = dataEvent.eventId,
                     eventName = dataEvent.eventName,
                     startDateTimeMillis = dataEvent.startDateTimeMillis,
+                    endDateTimeMillis = dataEvent.endDateTimeMillis,
                     location = dataEvent.location,
                     ticketType = "VIP + Merchandise",
                     ticketPrice = hargaVip,
@@ -487,6 +490,7 @@ class TiketActivity : AppCompatActivity() {
                     eventId = dataEvent.eventId,
                     eventName = dataEvent.eventName,
                     startDateTimeMillis = dataEvent.startDateTimeMillis,
+                    endDateTimeMillis = dataEvent.endDateTimeMillis,
                     location = dataEvent.location,
                     ticketType = "Bundling Voucher UMKM",
                     ticketPrice = hargaBundling,
@@ -548,6 +552,7 @@ class TiketActivity : AppCompatActivity() {
             }
         }
     }
+
 
     // ==============================
     // MENGHITUNG SUBTOTAL DAN TOTAL

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -20,28 +21,30 @@
             android:id="@+id/tvNamaEventTiket"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/nunito_extrabold"
             android:text="Nama Event"
-            android:textColor="#212121"
-            android:textSize="18sp"
-            android:fontFamily="sans-serif-medium" />
+            android:textColor="#20263A"
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/tvTanggalEventTiket"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_regular"
             android:text="Tanggal Event"
-            android:textColor="#757575"
-            android:textSize="13sp" />
+            android:textColor="#705D59"
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/tvLokasiEventTiket"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:fontFamily="@font/nunito_regular"
             android:text="Lokasi Event"
-            android:textColor="#757575"
-            android:textSize="13sp" />
+            android:textColor="#705D59"
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/tvJenisTiket"
@@ -49,43 +52,45 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:background="#FCE4EC"
+            android:fontFamily="@font/nunito_bold"
             android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp"
-            android:text="Tiket Regular"
+            android:paddingVertical="7dp"
+            android:text="2 tiket aktif"
             android:textColor="#B71C1C"
-            android:textSize="12sp"
-            android:fontFamily="sans-serif-medium" />
-
-        <ImageView
-            android:id="@+id/ivQrTiket"
-            android:layout_width="180dp"
-            android:layout_height="180dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="16dp"
-            android:contentDescription="QR Code tiket digital"
-            android:scaleType="fitCenter" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/tvKodeTiket"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:text="Kode tiket"
-            android:textColor="#424242"
-            android:textSize="12sp"
-            android:fontFamily="sans-serif-medium" />
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/tvStatusTiket"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
-            android:text="TIKET AKTIF"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunito_bold"
             android:textColor="#2E7D32"
             android:textSize="12sp"
-            android:fontFamily="sans-serif-medium" />
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/nunito_bold"
+            android:gravity="end"
+            android:text="Lihat Detail Tiket  ›"
+            android:textColor="#FF6B6B"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:id="@+id/ivQrTiket"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:contentDescription="QR Code tiket" />
 
     </LinearLayout>
 
