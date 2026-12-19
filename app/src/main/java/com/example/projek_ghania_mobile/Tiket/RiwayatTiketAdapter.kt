@@ -61,12 +61,10 @@ class RiwayatTiketAdapter(
             )
 
             val jumlahUsed = daftarTiket.count {
-                it.status == "USED"
-            }
+                it.status == "USED" }
 
             val jumlahExpired = daftarTiket.count {
-                it.status == "EXPIRED"
-            }
+                it.status == "EXPIRED" }
 
             tvJenisTiket.text =
                 "${daftarTiket.size} tiket dalam riwayat"
@@ -74,12 +72,10 @@ class RiwayatTiketAdapter(
             tvKodeTiket.visibility = View.GONE
 
             tvStatusTiket.visibility = View.VISIBLE
-            tvStatusTiket.text =
-                "Digunakan: $jumlahUsed  •  Kedaluwarsa: $jumlahExpired"
+            tvStatusTiket.text = "Digunakan: $jumlahUsed  •  Kedaluwarsa: $jumlahExpired"
 
             itemView.setOnClickListener {
-                onItemClick(tiketPertama.eventId)
-            }
+                onItemClick(tiketPertama.eventId) }
         }
     }
 
