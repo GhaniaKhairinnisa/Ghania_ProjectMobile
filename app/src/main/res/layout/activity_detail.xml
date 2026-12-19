@@ -12,7 +12,7 @@
         android:id="@+id/appBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
+        android:background="@color/white"
         android:elevation="2dp">
 
         <androidx.appcompat.widget.Toolbar
@@ -32,7 +32,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/nunito_extrabold"
                     android:text="Event Detail"
-                    android:textColor="#20263A"
+                    android:textColor="@color/deep_ink"
                     android:textSize="18sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -56,7 +56,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/ivProfile"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:tint="#20263A" />
+                    app:tint="@color/deep_ink" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.appcompat.widget.Toolbar>
@@ -92,7 +92,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginBottom="16dp"
-                    app:cardBackgroundColor="#CC20263A"
+                    app:cardBackgroundColor="@color/detail_overlay_ink"
                     app:cardCornerRadius="16dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -105,7 +105,7 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="6dp"
                         android:text="★ 4.9  (420 ulasan)"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/white"
                         android:textSize="11sp" />
                 </com.google.android.material.card.MaterialCardView>
 
@@ -114,7 +114,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
                     android:layout_marginBottom="16dp"
-                    app:cardBackgroundColor="#D32F2F"
+                    app:cardBackgroundColor="@color/detail_event_red"
                     app:cardCornerRadius="16dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -127,7 +127,7 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="6dp"
                         android:text="🔥 HOT EVENT"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/white"
                         android:textSize="11sp" />
                 </com.google.android.material.card.MaterialCardView>
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -184,7 +184,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_tag_rounded"
-                        app:backgroundTint="#E8EAF6"
+                        app:backgroundTint="@color/lilac"
                         android:fontFamily="@font/nunito_bold"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="8dp"
@@ -204,7 +204,7 @@
                     android:layout_marginTop="16dp"
                     android:fontFamily="@font/nunito_extrabold"
                     android:text="Riau Creative Fest 2026"
-                    android:textColor="#20263A"
+                    android:textColor="@color/deep_ink"
                     android:textSize="22sp" />
 
                 <TextView
@@ -252,7 +252,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/nunito_bold"
                             android:text="12 – 15 Okt 2026"
-                            android:textColor="#20263A"
+                            android:textColor="@color/deep_ink"
                             android:textSize="15sp" />
 
                         <TextView
@@ -261,7 +261,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/nunito_regular"
                             android:text="09.00 – 20.00 WIB (4 Hari Penuh)"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -300,7 +300,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/nunito_bold"
                             android:text="Mulai dari 25.000/per orang"
-                            android:textColor="#20263A"
+                            android:textColor="@color/deep_ink"
                             android:textSize="15sp" />
 
                         <TextView
@@ -309,7 +309,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/nunito_bold"
                             android:text="Tersisa 150+ Kuota Hari Ini"
-                            android:textColor="#D32F2F"
+                            android:textColor="@color/detail_event_red"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -320,17 +320,17 @@
                     android:layout_marginTop="24dp"
                     android:fontFamily="@font/nunito_extrabold"
                     android:text="Lokasi Event"
-                    android:textColor="#20263A"
+                    android:textColor="@color/deep_ink"
                     android:textSize="16sp" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/white"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="2dp"
-                    app:strokeColor="#F0F0F0"
+                    app:strokeColor="@color/detail_border"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -343,7 +343,7 @@
                             android:id="@+id/ivMapPreview"
                             android:layout_width="match_parent"
                             android:layout_height="140dp"
-                            android:background="#D1E8E2"
+                            android:background="@color/detail_map_placeholder"
                             android:scaleType="centerCrop" />
 
                         <androidx.constraintlayout.widget.ConstraintLayout
@@ -358,7 +358,7 @@
                                 android:layout_marginEnd="8dp"
                                 android:fontFamily="@font/nunito_extrabold"
                                 android:text="Bandar Seni Raja Ali Haji"
-                                android:textColor="#20263A"
+                                android:textColor="@color/deep_ink"
                                 android:textSize="14sp"
                                 app:layout_constraintEnd_toStartOf="@+id/btnPeta"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -371,7 +371,7 @@
                                 android:layout_marginTop="2dp"
                                 android:fontFamily="@font/nunito_regular"
                                 android:text="Jl. Jenderal Sudirman No. 1, Pekanbaru, Riau"
-                                android:textColor="#705D59"
+                                android:textColor="@color/secondary_text"
                                 android:textSize="11sp"
                                 app:layout_constraintEnd_toStartOf="@+id/btnPeta"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -384,9 +384,9 @@
                                 android:fontFamily="@font/nunito_bold"
                                 android:text="Peta"
                                 android:textAllCaps="false"
-                                android:textColor="#1976D2"
+                                android:textColor="@color/deep_ink"
                                 android:textSize="12sp"
-                                app:backgroundTint="#E8EAF6"
+                                app:backgroundTint="@color/lilac"
                                 app:cornerRadius="18dp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -408,8 +408,8 @@
         android:fontFamily="@font/nunito_extrabold"
         android:text="Beli Tiket"
         android:layout_gravity="bottom"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/white"
         android:textSize="15sp"
-        android:backgroundTint="#FF6B6B" />
+        android:backgroundTint="@color/coral" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

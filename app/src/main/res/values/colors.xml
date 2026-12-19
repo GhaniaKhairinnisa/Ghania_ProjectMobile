@@ -11,6 +11,12 @@
     <color name="link">#1955CE</color>
     <color name="lilac">#EBEDFF</color>
     <color name="active_button">#AE2F34</color>
+    <color name="detail_overlay_ink">#CC20263A</color>
+    <color name="detail_event_red">#D32F2F</color>
+    <color name="detail_tag_blue">#E8EAF6</color>
+    <color name="detail_border">#F0F0F0</color>
+    <color name="detail_map_placeholder">#D1E8E2</color>
+    <color name="detail_map_blue">#1976D2</color>
 
 
 
