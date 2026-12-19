@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Judul Tutorial -->
+
+    <string name="tutorial_judul_1">Temukan\nEvent <font color="#FF6B6B">Kreatif</font></string>
+
+    <string name="tutorial_judul_2">Dukung\nUMKM <font color="#FF6B6B">Lokal</font></string>
+
+    <string name="tutorial_judul_3">Pesan Tiket\ndengan <font color="#FF6B6B">Mudah</font></string>
+
+    <!-- Deskripsi Tutorial -->
+
+    <string name="tutorial_desc_1">Jelajahi bazar, pameran seni, dan pertunjukan musik di sekitarmu.</string>
+
+    <string name="tutorial_desc_2">Temukan produk unik dari kreator dan pelaku UMKM di kotamu.</string>
+
+    <string name="tutorial_desc_3">Pilih tiket favoritmu dan simpan kode QR di Dompet Tiket.</string>
+
+    <!-- Navigasi -->
+
+    <string name="tutorial_lewati">Lewati</string>
+
+    <string name="tutorial_lanjut">Selanjutnya</string>
+
+    <string name="tutorial_mulai">Mulai Sekarang</string>
+
+</resources>
