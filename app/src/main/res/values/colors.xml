@@ -17,7 +17,8 @@
     <color name="detail_border">#F0F0F0</color>
     <color name="detail_map_placeholder">#D1E8E2</color>
     <color name="detail_map_blue">#1976D2</color>
-
+    <color name="home_brand_red">#B71C1C</color>
+    <color name="home_search_border">#F0F0F0</color>
 
 
 </resources>

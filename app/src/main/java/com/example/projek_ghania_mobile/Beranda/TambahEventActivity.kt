@@ -1,4 +1,3 @@
-
 package com.example.projek_ghania_mobile.Beranda
 
 import android.app.DatePickerDialog
@@ -19,8 +18,7 @@ import com.example.projek_ghania_mobile.Data.AppDatabase
 import com.example.projek_ghania_mobile.Data.Entity.EventEntity
 import com.example.projek_ghania_mobile.R
 import com.example.projek_ghania_mobile.databinding.ActivityTambahEventBinding
-import com.google.android.material.chip.Chip
-import com.google.android.material.chip.ChipGroup
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -44,7 +42,23 @@ class TambahEventActivity : AppCompatActivity() {
     private lateinit var btnTanggalMulai: Button
     private lateinit var btnTanggalSelesai: Button
     private lateinit var edtNamaEvent: EditText
-    private lateinit var chipGroupKategoriEvent: ChipGroup
+    private lateinit var edtKategoriEvent: EditText
+
+    // Daftar kategori disamakan dengan kategori pada Beranda
+    private val daftarKategori = listOf(
+        "Bazar",
+        "Musik",
+        "Pameran",
+        "Festival",
+        "UMKM",
+        "Kuliner",
+        "Workshop",
+        "Komunitas"
+    )
+
+    // Menyimpan kategori yang dipilih
+    private val kategoriTerpilih = linkedSetOf<String>()
+
     private lateinit var edtLokasiEvent: EditText
     private lateinit var edtJumlahTenant: EditText
     private lateinit var edtHargaMinimum: EditText
@@ -71,6 +85,7 @@ class TambahEventActivity : AppCompatActivity() {
 
         binding = ActivityTambahEventBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
@@ -115,8 +130,12 @@ class TambahEventActivity : AppCompatActivity() {
         }
 
         edtNamaEvent = findViewById(R.id.edtNamaEvent)
-        chipGroupKategoriEvent =
-            findViewById(R.id.chipGroupKategoriEvent)
+        edtKategoriEvent = findViewById(R.id.edtKategoriEvent)
+
+        edtKategoriEvent.setOnClickListener {
+            tampilkanPilihanKategori()
+        }
+
         edtLokasiEvent = findViewById(R.id.edtLokasiEvent)
         edtJumlahTenant = findViewById(R.id.edtJumlahTenant)
         edtHargaMinimum = findViewById(R.id.edtHargaMinimum)
@@ -163,7 +182,7 @@ class TambahEventActivity : AppCompatActivity() {
                 return
             }
 
-            // Simpan URI file lokal agar dapat digunakan kembali
+            // Simpan URI file lokal
             posterUri = Uri.fromFile(filePoster).toString()
 
             // Tampilkan poster yang dipilih
@@ -211,7 +230,8 @@ class TambahEventActivity : AppCompatActivity() {
                             Locale("id", "ID")
                         )
 
-                        val teksTanggal = formatTanggal.format(calendar.time)
+                        val teksTanggal =
+                            formatTanggal.format(calendar.time)
 
                         if (isMulai) {
                             tanggalMulaiMillis = waktuMillis
@@ -236,30 +256,85 @@ class TambahEventActivity : AppCompatActivity() {
         datePicker.show()
     }
 
+    // Menampilkan dropdown pilihan kategori multi-select
+    private fun tampilkanPilihanKategori() {
+
+        // Pilihan sementara agar tombol Batal tidak mengubah pilihan
+        val pilihanSementara = kategoriTerpilih.toMutableSet()
+
+        val kategoriArray = daftarKategori.toTypedArray()
+
+        val statusPilihan = BooleanArray(kategoriArray.size) { index ->
+            pilihanSementara.contains(kategoriArray[index])
+        }
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Pilih Kategori Event")
+            .setMultiChoiceItems(
+                kategoriArray,
+                statusPilihan
+            ) { _, posisi, isChecked ->
+
+                val kategori = kategoriArray[posisi]
+
+                if (isChecked) {
+                    pilihanSementara.add(kategori)
+                } else {
+                    pilihanSementara.remove(kategori)
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Simpan") { _, _ ->
+
+                kategoriTerpilih.clear()
+
+                // Urutan kategori mengikuti daftar kategori Beranda
+                kategoriTerpilih.addAll(
+                    daftarKategori.filter {
+                        it in pilihanSementara
+                    }
+                )
+
+                perbaruiTampilanKategori()
+            }
+            .show()
+    }
+
+    // Menampilkan kategori yang sudah dipilih pada kolom input
+    private fun perbaruiTampilanKategori() {
+
+        edtKategoriEvent.setText(
+            if (kategoriTerpilih.isEmpty()) {
+                ""
+            } else {
+                kategoriTerpilih.joinToString(", ")
+            }
+        )
+    }
+
     private fun simpanEvent() {
 
         val namaEvent = edtNamaEvent.text.toString().trim()
 
-        // Mengambil kategori yang dipilih dari ChipGroup
-        val kategoriTerpilih = chipGroupKategoriEvent.checkedChipIds
-            .mapNotNull { chipId ->
-                findViewById<Chip>(chipId)
-                    ?.text
-                    ?.toString()
-                    ?.trim()
-                    ?.takeIf { it.isNotEmpty() }
-            }
-
-        // Menggabungkan kategori dengan pemisah |
+        // Simpan kategori dengan pemisah | agar kompatibel dengan database
         val kategoriEvent = kategoriTerpilih.joinToString("|")
 
         val lokasiEvent = edtLokasiEvent.text.toString().trim()
 
-        val jumlahTenant = edtJumlahTenant.text.toString().toIntOrNull()
-        val hargaMinimum = edtHargaMinimum.text.toString().toIntOrNull()
-        val hargaRegular = edtHargaRegular.text.toString().toIntOrNull()
-        val hargaVip = edtHargaVip.text.toString().toIntOrNull()
-        val hargaBundling = edtHargaBundling.text.toString().toIntOrNull()
+        val jumlahTenant =
+            edtJumlahTenant.text.toString().toIntOrNull()
+
+        val hargaMinimum =
+            edtHargaMinimum.text.toString().toIntOrNull()
+
+        val hargaRegular =
+            edtHargaRegular.text.toString().toIntOrNull()
+
+        val hargaVip =
+            edtHargaVip.text.toString().toIntOrNull()
+
+        val hargaBundling =
+            edtHargaBundling.text.toString().toIntOrNull()
 
         // Validasi input teks
         if (namaEvent.isEmpty() ||

@@ -4,14 +4,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F7FF">
+    android:background="@color/bg">
 
     <!-- TOOLBAR: DIPERTAHANKAN -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#F8F9FA"
+        android:background="@color/bg"
         app:contentInsetStart="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -36,14 +36,14 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:text="POPKRAF"
-                    android:textColor="#B71C1C"
+                    android:textColor="@color/home_brand_red"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Kalender Event"
-                    android:textColor="#424242"
+                    android:textColor="@color/secondary_text"
                     android:textSize="11sp" />
 
             </LinearLayout>
@@ -76,7 +76,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp">
 
@@ -102,7 +102,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="‹"
-                            android:textColor="#20263A"
+                            android:textColor="@color/deep_ink"
                             android:textSize="25sp" />
 
                         <TextView
@@ -113,7 +113,7 @@
                             android:fontFamily="@font/nunito_extrabold"
                             android:gravity="center"
                             android:text="Oktober 2026"
-                            android:textColor="#20263A"
+                            android:textColor="@color/deep_ink"
                             android:textSize="14sp" />
 
                         <TextView
@@ -125,7 +125,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="›"
-                            android:textColor="#20263A"
+                            android:textColor="@color/deep_ink"
                             android:textSize="25sp" />
 
                     </LinearLayout>
@@ -146,7 +146,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Sen"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="9sp" />
 
                         <TextView
@@ -156,7 +156,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Sel"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="9sp" />
 
                         <TextView
@@ -166,7 +166,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Rab"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="9sp" />
 
                         <TextView
@@ -176,7 +176,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Kam"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="9sp" />
 
                         <TextView
@@ -186,7 +186,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Jum"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="9sp" />
 
                         <TextView
@@ -196,7 +196,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Sab"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="9sp" />
 
                         <TextView
@@ -206,7 +206,7 @@
                             android:fontFamily="@font/nunito_semibold"
                             android:gravity="center"
                             android:text="Min"
-                            android:textColor="#FF6B6B"
+                            android:textColor="@color/coral"
                             android:textSize="9sp" />
 
                     </GridLayout>
@@ -226,7 +226,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:background="#FFF9F4"
+                        android:background="@color/bg"
                         android:gravity="center"
                         android:orientation="horizontal"
                         android:paddingHorizontal="8dp"
@@ -235,7 +235,7 @@
                         <View
                             android:layout_width="7dp"
                             android:layout_height="7dp"
-                            android:background="#FFB52E" />
+                            android:background="@color/sun_yellow" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -243,14 +243,14 @@
                             android:layout_marginStart="4dp"
                             android:fontFamily="@font/nunito_semibold"
                             android:text="Bazar &amp; UMKM"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="8sp" />
 
                         <View
                             android:layout_width="7dp"
                             android:layout_height="7dp"
                             android:layout_marginStart="10dp"
-                            android:background="#3185F6" />
+                            android:background="@color/cobalt_blue" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -258,14 +258,14 @@
                             android:layout_marginStart="4dp"
                             android:fontFamily="@font/nunito_semibold"
                             android:text="Musik Indie"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="8sp" />
 
                         <View
                             android:layout_width="7dp"
                             android:layout_height="7dp"
                             android:layout_marginStart="10dp"
-                            android:background="#8C45D7" />
+                            android:background="@color/coral" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -273,7 +273,7 @@
                             android:layout_marginStart="4dp"
                             android:fontFamily="@font/nunito_semibold"
                             android:text="Pameran Seni"
-                            android:textColor="#705D59"
+                            android:textColor="@color/secondary_text"
                             android:textSize="8sp" />
 
                     </LinearLayout>
@@ -290,7 +290,7 @@
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/nunito_extrabold"
                 android:text="Jadwal pada 15 Okt 2026"
-                android:textColor="#20263A"
+                android:textColor="@color/deep_ink"
                 android:textSize="14sp" />
 
             <!-- PESAN JIKA TIDAK ADA EVENT -->
@@ -301,7 +301,7 @@
                 android:layout_marginTop="10dp"
                 android:fontFamily="@font/nunito_regular"
                 android:text="Belum ada event pada tanggal ini"
-                android:textColor="#705D59"
+                android:textColor="@color/secondary_text"
                 android:textSize="12sp"
                 android:visibility="gone" />
 

@@ -10,7 +10,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#F8F9FA"
+        android:background="@color/bg"
         app:contentInsetStart="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -35,14 +35,14 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:text="POPKRAF"
-                    android:textColor="#B71C1C"
+                    android:textColor="@color/home_brand_red"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Beranda"
-                    android:textColor="#424242"
+                    android:textColor="@color/deep_ink"
                     android:textSize="11sp" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -87,7 +87,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardBackgroundColor="#EBEDFF"
+                app:cardBackgroundColor="@color/lilac"
                 app:cardCornerRadius="13dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="1dp"
@@ -118,10 +118,10 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/white"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
-                    app:strokeColor="#F0F0F0"
+                    app:strokeColor="@color/home_search_border"
                     app:strokeWidth="1dp">
 
                     <EditText
@@ -131,7 +131,7 @@
                         android:background="@null"
                         android:drawableStart="@android:drawable/ic_menu_search"
                         android:drawablePadding="12dp"
-                        android:drawableTint="#705D59"
+                        android:drawableTint="@color/secondary_text"
                         android:fontFamily="@font/nunito_regular"
                         android:hint="Cari event, lokasi, atau tenant..."
                         android:paddingHorizontal="16dp"
@@ -312,10 +312,8 @@
                         app:textStartPadding="16dp"
                         app:textEndPadding="16dp" />
 
-
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
-
 
             <!-- HEADER REKOMENDASI EVENT -->
             <LinearLayout
@@ -364,7 +362,6 @@
                     android:focusable="true" />
 
             </LinearLayout>
-
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvHomeEvent"

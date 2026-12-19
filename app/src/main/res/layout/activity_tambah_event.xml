@@ -146,56 +146,33 @@
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/chipGroupKategoriEvent"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilKategoriEvent"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:singleSelection="false"
-                    app:selectionRequired="false"
-                    app:chipSpacingHorizontal="8dp"
-                    app:chipSpacingVertical="8dp">
+                    android:layout_marginTop="8dp"
+                    app:boxStrokeColor="@color/active_button"
+                    app:hintEnabled="false">
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipMusik"
-                        style="@style/Widget.MaterialComponents.Chip.Choice"
-                        android:layout_width="wrap_content"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtKategoriEvent"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Musik"
-                        android:checkable="true" />
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:fontFamily="@font/nunito_regular"
+                        android:hint="Pilih satu atau beberapa kategori"
+                        android:minHeight="48dp"
+                        android:paddingEnd="12dp"
+                        android:textColor="#292929"
+                        android:textSize="14sp"
+                        android:drawableEnd="@android:drawable/arrow_down_float"
+                        android:drawableTint="@color/secondary_text"
+                        android:inputType="none" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipFestival"
-                        style="@style/Widget.MaterialComponents.Chip.Choice"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Festival"
-                        android:checkable="true" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipSeni"
-                        style="@style/Widget.MaterialComponents.Chip.Choice"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Seni"
-                        android:checkable="true" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipKuliner"
-                        style="@style/Widget.MaterialComponents.Chip.Choice"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Kuliner"
-                        android:checkable="true" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipUmkm"
-                        style="@style/Widget.MaterialComponents.Chip.Choice"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="UMKM"
-                        android:checkable="true" />
-
-                </com.google.android.material.chip.ChipGroup>
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Lokasi -->
                 <TextView
