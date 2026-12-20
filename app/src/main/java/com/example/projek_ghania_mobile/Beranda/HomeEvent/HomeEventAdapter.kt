@@ -193,6 +193,8 @@ class HomeEventAdapter(
     }
 
     // Menerapkan pencarian, filter kategori, dan rekomendasi
+
+    // Menerapkan pencarian, filter kategori, dan rekomendasi
     private fun terapkanFilter() {
 
         val waktuSekarang = System.currentTimeMillis()
@@ -237,37 +239,21 @@ class HomeEventAdapter(
             sesuaiKategori && sesuaiPencarian
         }
 
-        val hasilTampilan = if (
-            sedangMencari || sedangFilterKategori
-        ) {
-
-            // Search atau filter kategori:
-            // tampilkan seluruh event yang sesuai
-            hasilFilter.sortedBy {
-                it.startDateTimeMillis
+        // Mengatur event yang akan ditampilkan
+        val hasilTampilan = hasilFilter
+            .filter { event ->
+                event.endDateTimeMillis >= waktuSekarang
             }
+            .sortedBy { event ->
 
-        } else {
-
-            // Beranda tanpa pencarian:
-            // hanya tampilkan event yang belum selesai
-            // dan batasi maksimal 3 rekomendasi
-            hasilFilter
-                .filter { event ->
-                    event.endDateTimeMillis >= waktuSekarang
+                // Event yang sedang berlangsung diprioritaskan
+                if (event.startDateTimeMillis <= waktuSekarang) {
+                    Long.MIN_VALUE
+                } else {
+                    event.startDateTimeMillis
                 }
-                .sortedBy { event ->
-
-                    if (
-                        event.startDateTimeMillis <= waktuSekarang
-                    ) {
-                        Long.MIN_VALUE
-                    } else {
-                        event.startDateTimeMillis
-                    }
-                }
-                .take(MAKSIMAL_REKOMENDASI)
-        }
+            }
+            .take(MAKSIMAL_REKOMENDASI)
 
         // Memperbarui data yang ditampilkan
         eventDitampilkan.clear()
@@ -275,6 +261,7 @@ class HomeEventAdapter(
 
         notifyDataSetChanged()
     }
+
 
     // Konversi DP ke PX
     private fun dpToPx(dp: Int): Int {
