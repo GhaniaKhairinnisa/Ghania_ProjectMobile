@@ -48,10 +48,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Beranda.DaftarTenantActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize"/>
-        <activity
             android:name=".Beranda.TambahEventActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"/>

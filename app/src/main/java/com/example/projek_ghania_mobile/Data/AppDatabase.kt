@@ -19,7 +19,7 @@ import com.example.projek_ghania_mobile.Data.Entity.TiketEntity
         FavoriteEntity::class,
         TiketEntity::class
     ],
-    version = 7,
+    version = 9,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -35,33 +35,17 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
-        // Migrasi database versi 6 ke versi 7
-        private val MIGRATION_6_7 = object : Migration(6, 7) {
-
+        private val MIGRATION_8_9 = object : Migration(8, 9) {
             override fun migrate(db: SupportSQLiteDatabase) {
 
-                // Menambahkan waktu selesai event pada tiket
-                db.execSQL(
-                    """
+                // Menambahkan kolom username
+                db.execSQL("""
                     ALTER TABLE tickets
-                    ADD COLUMN endDateTimeMillis INTEGER NOT NULL DEFAULT 0
-                    """.trimIndent()
-                )
+                    ADD COLUMN username TEXT NOT NULL DEFAULT ''
+                """)
 
-                // Mengisi waktu selesai berdasarkan data event lama
-                db.execSQL(
-                    """
-                    UPDATE tickets
-                    SET endDateTimeMillis = COALESCE(
-                        (
-                            SELECT events.endDateTimeMillis
-                            FROM events
-                            WHERE events.eventId = tickets.eventId
-                        ),
-                        tickets.startDateTimeMillis
-                    )
-                    """.trimIndent()
-                )
+                // Menghapus seluruh transaksi tiket lama
+                db.execSQL("DELETE FROM tickets")
             }
         }
 
@@ -74,7 +58,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "popkraf_database"
                 )
-                    .addMigrations(MIGRATION_6_7)
+                    .addMigrations(MIGRATION_8_9)
                     .build()
 
                 INSTANCE = instance

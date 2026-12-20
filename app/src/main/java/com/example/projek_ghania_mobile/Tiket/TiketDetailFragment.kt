@@ -77,8 +77,21 @@ class TiketDetailFragment : Fragment() {
         muatDetailTiket()
     }
 
+
     private fun muatDetailTiket() {
         viewLifecycleOwner.lifecycleScope.launch {
+
+            val usernameAktif = requireContext()
+                .getSharedPreferences(
+                    "user_pref",
+                    android.content.Context.MODE_PRIVATE
+                )
+                .getString("username", null)
+
+            if (usernameAktif.isNullOrBlank()) {
+                tampilkanDaftarTiket(emptyList())
+                return@launch
+            }
 
             val daftarTiket = withContext(Dispatchers.IO) {
 
@@ -91,9 +104,9 @@ class TiketDetailFragment : Fragment() {
                 )
 
                 val semuaTiket = if (tampilkanRiwayat) {
-                    dao.getRiwayatTiket()
+                    dao.getRiwayatTiket(usernameAktif)
                 } else {
-                    dao.getTiketAktif()
+                    dao.getTiketAktif(usernameAktif)
                 }
 
                 semuaTiket.filter {

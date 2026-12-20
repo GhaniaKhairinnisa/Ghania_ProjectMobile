@@ -114,8 +114,21 @@ class DetailActivity : AppCompatActivity() {
     }
 
     private fun isiDetailEvent(event: EventEntity) {
-        // Gambar dan nama event
-        binding.ivBanner.setImageResource(event.imageResId)
+        // Menampilkan poster event yang dipilih pengguna
+        if (!event.posterUri.isNullOrBlank()) {
+
+            binding.ivBanner.setImageURI(
+                android.net.Uri.parse(event.posterUri)
+            )
+
+        } else {
+
+            // Menggunakan gambar default jika tidak ada poster
+            binding.ivBanner.setImageResource(
+                event.imageResId
+            )
+        }
+
         binding.tvDetailTitle.text = event.eventName
 
         // Lokasi event

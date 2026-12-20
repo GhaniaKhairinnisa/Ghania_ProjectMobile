@@ -95,8 +95,20 @@ class RiwayatTiketFragment : Fragment() {
             }
         }
     }
+
     private fun muatRiwayatTiket() {
         viewLifecycleOwner.lifecycleScope.launch {
+
+            val usernameAktif = requireContext()
+                .getSharedPreferences("user_pref", android.content.Context.MODE_PRIVATE)
+                .getString("username", null)
+
+            if (usernameAktif.isNullOrBlank()) {
+                riwayatTiketAdapter.setData(emptyList())
+                tvRiwayatKosong.visibility = View.VISIBLE
+                rvRiwayatTiket.visibility = View.GONE
+                return@launch
+            }
 
             val daftarTiket = withContext(Dispatchers.IO) {
                 val dao = AppDatabase.getDatabase(
@@ -107,7 +119,7 @@ class RiwayatTiketFragment : Fragment() {
                     System.currentTimeMillis()
                 )
 
-                dao.getRiwayatTiket()
+                dao.getRiwayatTiket(usernameAktif)
             }
 
             val kelompokEvent = daftarTiket

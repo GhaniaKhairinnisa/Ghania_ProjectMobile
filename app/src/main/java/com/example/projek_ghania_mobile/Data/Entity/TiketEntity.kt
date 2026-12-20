@@ -29,5 +29,8 @@ data class TiketEntity(
 
     val purchasedAtMillis: Long,
 
-    val status: String = "ACTIVE"
+    val status: String = "ACTIVE",
+
+    @ColumnInfo(defaultValue = "''")
+    val username: String
 )

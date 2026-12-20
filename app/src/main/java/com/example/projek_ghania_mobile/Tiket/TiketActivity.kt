@@ -446,6 +446,21 @@ class TiketActivity : AppCompatActivity() {
         val daftarTiket = mutableListOf<TiketEntity>()
         val waktuPembelian = System.currentTimeMillis()
 
+        val usernameAktif = getSharedPreferences(
+            "user_pref",
+            MODE_PRIVATE
+        ).getString("username", null)
+
+        if (usernameAktif.isNullOrBlank()) {
+            AlertDialog.Builder(this)
+                .setTitle("Sesi Login Tidak Ditemukan")
+                .setMessage("Silakan login kembali sebelum membeli tiket.")
+                .setPositiveButton("Mengerti", null)
+                .show()
+
+            return
+        }
+
         // Menambahkan tiket Regular Pass
         repeat(jumlahRegular) {
             daftarTiket.add(
@@ -459,7 +474,8 @@ class TiketActivity : AppCompatActivity() {
                     ticketType = "Regular Pass",
                     ticketPrice = hargaRegular,
                     paymentMethod = metodePembayaran,
-                    purchasedAtMillis = waktuPembelian
+                    purchasedAtMillis = waktuPembelian,
+                    username = usernameAktif
                 )
             )
         }
@@ -477,7 +493,8 @@ class TiketActivity : AppCompatActivity() {
                     ticketType = "VIP + Merchandise",
                     ticketPrice = hargaVip,
                     paymentMethod = metodePembayaran,
-                    purchasedAtMillis = waktuPembelian
+                    purchasedAtMillis = waktuPembelian,
+                    username = usernameAktif
                 )
             )
         }
@@ -495,7 +512,8 @@ class TiketActivity : AppCompatActivity() {
                     ticketType = "Bundling Voucher UMKM",
                     ticketPrice = hargaBundling,
                     paymentMethod = metodePembayaran,
-                    purchasedAtMillis = waktuPembelian
+                    purchasedAtMillis = waktuPembelian,
+                    username = usernameAktif
                 )
             )
         }

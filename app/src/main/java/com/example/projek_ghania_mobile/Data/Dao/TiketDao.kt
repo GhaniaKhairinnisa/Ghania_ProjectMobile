@@ -8,35 +8,39 @@ import com.example.projek_ghania_mobile.Data.Entity.TiketEntity
 @Dao
 interface TiketDao {
 
-    // Menyimpan satu tiket
     @Insert
     suspend fun insertTiket(tiket: TiketEntity)
 
-    // Menyimpan beberapa tiket sekaligus
     @Insert
     suspend fun insertDaftarTiket(daftarTiket: List<TiketEntity>)
 
-    // Mengambil seluruh tiket
-    @Query("SELECT * FROM tickets ORDER BY purchasedAtMillis DESC")
-    suspend fun getSemuaTiket(): List<TiketEntity>
-
-    // Mengambil tiket yang masih aktif
+    // Mengambil seluruh tiket milik pengguna
     @Query("""
         SELECT * FROM tickets
-        WHERE status = 'ACTIVE'
+        WHERE username = :username
         ORDER BY purchasedAtMillis DESC
     """)
-    suspend fun getTiketAktif(): List<TiketEntity>
+    suspend fun getSemuaTiket(username: String): List<TiketEntity>
 
-    // Mengambil tiket yang sudah digunakan atau kedaluwarsa
+    // Mengambil tiket aktif milik pengguna
     @Query("""
         SELECT * FROM tickets
-        WHERE status IN ('USED', 'EXPIRED')
+        WHERE username = :username
+        AND status = 'ACTIVE'
         ORDER BY purchasedAtMillis DESC
     """)
-    suspend fun getRiwayatTiket(): List<TiketEntity>
+    suspend fun getTiketAktif(username: String): List<TiketEntity>
 
-    // Mengubah tiket aktif menjadi USED
+    // Mengambil riwayat tiket milik pengguna
+    @Query("""
+        SELECT * FROM tickets
+        WHERE username = :username
+        AND status IN ('USED', 'EXPIRED')
+        ORDER BY purchasedAtMillis DESC
+    """)
+    suspend fun getRiwayatTiket(username: String): List<TiketEntity>
+
+    // Mengubah tiket menjadi USED
     @Query("""
         UPDATE tickets
         SET status = 'USED'
@@ -45,7 +49,7 @@ interface TiketDao {
     """)
     suspend fun tandaiTiketDigunakan(ticketId: String): Int
 
-    // Mengubah tiket aktif yang melewati waktu selesai event menjadi EXPIRED
+    // Mengubah tiket yang melewati waktu event menjadi EXPIRED
     @Query("""
         UPDATE tickets
         SET status = 'EXPIRED'

@@ -1,5 +1,6 @@
 package com.example.projek_ghania_mobile.Tiket
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -64,17 +65,30 @@ class TiketDigitalFragment : Fragment() {
     private fun muatTiketAktif() {
         viewLifecycleOwner.lifecycleScope.launch {
 
+            val usernameAktif = requireContext()
+                .getSharedPreferences(
+                    "user_pref",
+                    Context.MODE_PRIVATE
+                )
+                .getString("username", null)
+
+            if (usernameAktif.isNullOrBlank()) {
+                tiketDigitalAdapter.setData(emptyList())
+                tvTiketKosong.visibility = View.VISIBLE
+                rvTiketDigital.visibility = View.GONE
+                return@launch
+            }
+
             val daftarTiket = withContext(Dispatchers.IO) {
                 val dao = AppDatabase.getDatabase(
                     requireContext()
                 ).tiketDao()
 
-                // Memperbarui tiket yang sudah melewati waktu event.
                 dao.tandaiTiketKedaluwarsa(
                     System.currentTimeMillis()
                 )
 
-                dao.getTiketAktif()
+                dao.getTiketAktif(usernameAktif)
             }
 
             val kelompokEvent = daftarTiket
